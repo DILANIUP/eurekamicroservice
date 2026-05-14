@@ -2,6 +2,9 @@ package com.unibe.productos.producto;
 
 import java.util.List;
 import org.springframework.web.bind.annotation.*;
+
+import com.unibe.productos.dtos.CategoriaDTO;
+
 import lombok.RequiredArgsConstructor;
 import jakarta.validation.Valid;
 
@@ -27,4 +30,12 @@ public class ProductoController {
     public Producto addProducto(@Valid @RequestBody Producto producto) {
         return productoService.save(producto);
     }
+
+    //obtener las categorias
+    @GetMapping("/categorias")
+    public List<CategoriaDTO> getAllCategorias() {
+        return productoService.getAllCategorias();
+    }
+
+    
 }
